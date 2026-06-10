@@ -1,0 +1,20 @@
+{
+  "config": {
+    "dropout": 0.4,
+    "weight_decay": 0.001,
+    "lr": 0.0005,
+    "epochs": 60
+  },
+  "val": {
+    "val_wmse_model": 0.4626,
+    "val_wmse_per_gene_mean_baseline": 0.5536,
+    "n_train": 12347,
+    "n_val": 1683,
+    "n_genes": 12995,
+    "beats_baseline": true
+  },
+  "official_self_score": {
+    "n_compounds": 150,
+    "wmse_mean": 0.4344440049677839
+  }
+}

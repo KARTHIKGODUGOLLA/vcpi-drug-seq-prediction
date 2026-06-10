@@ -1,0 +1,89 @@
+[prep] using cached /Users/Nico/Desktop/Ginkgo_Hack/artifacts/train_expression.parquet
+2026-05-30 12:29:31.347 | INFO     | vcpi_prediction_contest.data:load_gene_filter:156 - Loaded gene_filter from /Users/Nico/Desktop/Ginkgo_Hack/vcpi-prediction-contest-2026/src/vcpi_prediction_contest/data_files/gene_filter.csv (12995 genes)
+2026-05-30 12:29:43.483 | INFO     | vcpi_prediction_contest.data:fetch_weights:375 - Using cached weights at /Users/Nico/.cache/vcpi-prediction-contest/weights-86ca750389838eb5.parquet
+2026-05-30 12:29:44.029 | INFO     | vcpi_prediction_contest.data:load_weights_matrix:444 - Loaded weight matrix from /Users/Nico/.cache/vcpi-prediction-contest/weights-86ca750389838eb5.parquet (shape=(12995, 14031), dtype=float16)
+[train] 14030 compounds x 12995 genes | official weights cover 100.0% of train compounds
+
+=== config 1/6: {'dropout': 0.2, 'weight_decay': 1e-05, 'lr': 0.002} ===
+  ep   1 | train 0.5091 | val wMSE 0.4839
+  ep   2 | train 0.4865 | val wMSE 0.4823
+  ep   3 | train 0.4711 | val wMSE 0.4732
+  ep   5 | train 0.4362 | val wMSE 0.4738
+  ep  10 | train 0.3877 | val wMSE 0.4859
+  ep  15 | train 0.3498 | val wMSE 0.4864
+  early stop @ ep 15 (best val wMSE 0.4732)
+[train] model val wMSE=0.4732  vs  per-gene-mean baseline 0.5536  (BEATS baseline)
+
+=== config 2/6: {'dropout': 0.3, 'weight_decay': 0.0001, 'lr': 0.001} ===
+  ep   1 | train 0.5100 | val wMSE 0.4770
+  ep   2 | train 0.4743 | val wMSE 0.4769
+  ep   3 | train 0.4536 | val wMSE 0.4629
+  ep   5 | train 0.4175 | val wMSE 0.4641
+  ep  10 | train 0.3687 | val wMSE 0.4804
+  ep  15 | train 0.3460 | val wMSE 0.4808
+  early stop @ ep 15 (best val wMSE 0.4629)
+[train] model val wMSE=0.4629  vs  per-gene-mean baseline 0.5536  (BEATS baseline)
+
+=== config 3/6: {'dropout': 0.4, 'weight_decay': 0.0001, 'lr': 0.001} ===
+  ep   1 | train 0.5099 | val wMSE 0.4779
+  ep   2 | train 0.4783 | val wMSE 0.4760
+  ep   3 | train 0.4663 | val wMSE 0.4733
+  ep   5 | train 0.4755 | val wMSE 0.4692
+  ep  10 | train 0.4206 | val wMSE 0.4744
+  ep  15 | train 0.3717 | val wMSE 0.4930
+  early stop @ ep 17 (best val wMSE 0.4692)
+[train] model val wMSE=0.4692  vs  per-gene-mean baseline 0.5536  (BEATS baseline)
+
+=== config 4/6: {'dropout': 0.5, 'weight_decay': 0.001, 'lr': 0.001} ===
+  ep   1 | train 0.5145 | val wMSE 0.4838
+  ep   2 | train 0.4865 | val wMSE 0.4887
+  ep   3 | train 0.4702 | val wMSE 0.4752
+  ep   5 | train 0.4375 | val wMSE 0.4780
+  ep  10 | train 0.3869 | val wMSE 0.5074
+  ep  15 | train 0.3539 | val wMSE 0.5171
+  early stop @ ep 15 (best val wMSE 0.4752)
+[train] model val wMSE=0.4752  vs  per-gene-mean baseline 0.5536  (BEATS baseline)
+
+=== config 5/6: {'dropout': 0.4, 'weight_decay': 0.001, 'lr': 0.0005} ===
+  ep   1 | train 0.5089 | val wMSE 0.4757
+  ep   2 | train 0.4710 | val wMSE 0.4767
+  ep   3 | train 0.4487 | val wMSE 0.4627
+  ep   5 | train 0.4117 | val wMSE 0.4637
+  ep  10 | train 0.3617 | val wMSE 0.4735
+  ep  15 | train 0.3394 | val wMSE 0.4651
+  ep  20 | train 0.3262 | val wMSE 0.4696
+  early stop @ ep 24 (best val wMSE 0.4626)
+[train] model val wMSE=0.4626  vs  per-gene-mean baseline 0.5536  (BEATS baseline)
+
+=== config 6/6: {'dropout': 0.3, 'weight_decay': 0.0001, 'lr': 0.002} ===
+  ep   1 | train 0.5094 | val wMSE 0.4789
+  ep   2 | train 0.4968 | val wMSE 0.4958
+  ep   3 | train 0.4897 | val wMSE 0.4811
+  ep   5 | train 0.4658 | val wMSE 0.4761
+  ep  10 | train 0.4061 | val wMSE 0.4810
+  ep  15 | train 0.3647 | val wMSE 0.4887
+  early stop @ ep 17 (best val wMSE 0.4761)
+[train] model val wMSE=0.4761  vs  per-gene-mean baseline 0.5536  (BEATS baseline)
+
+=== sweep results (sorted by held-out val wMSE) ===
+ dropout  weight_decay     lr  val_wmse_model  val_wmse_per_gene_mean_baseline  n_train  n_val  n_genes  beats_baseline
+     0.4       0.00100 0.0005          0.4626                           0.5536    12347   1683    12995            True
+     0.3       0.00010 0.0010          0.4629                           0.5536    12347   1683    12995            True
+     0.4       0.00010 0.0010          0.4692                           0.5536    12347   1683    12995            True
+     0.2       0.00001 0.0020          0.4732                           0.5536    12347   1683    12995            True
+     0.5       0.00100 0.0010          0.4752                           0.5536    12347   1683    12995            True
+     0.3       0.00010 0.0020          0.4761                           0.5536    12347   1683    12995            True
+
+[tune] BEST: dropout=0.4 wd=0.001 lr=0.0005 -> val wMSE 0.4626 (v1 was 0.4716)
+2026-05-30 12:49:12.231 | INFO     | vcpi_prediction_contest.data:load_gene_filter:156 - Loaded gene_filter from /Users/Nico/Desktop/Ginkgo_Hack/vcpi-prediction-contest-2026/src/vcpi_prediction_contest/data_files/gene_filter.csv (12995 genes)
+2026-05-30 12:50:04.876 | INFO     | vcpi_prediction_contest.data:fetch_weights:375 - Using cached weights at /Users/Nico/.cache/vcpi-prediction-contest/weights-86ca750389838eb5.parquet
+2026-05-30 12:50:05.423 | INFO     | vcpi_prediction_contest.data:load_weights_matrix:444 - Loaded weight matrix from /Users/Nico/.cache/vcpi-prediction-contest/weights-86ca750389838eb5.parquet (shape=(12995, 14031), dtype=float16)
+[score] official self-score on 150 held-out training compounds: wMSE_mean=0.4344
+2026-05-30 12:50:06.184 | INFO     | vcpi_prediction_contest.data:load_test_compounds:222 - Loaded 1064 test compounds from bundled test_compounds.csv
+2026-05-30 12:50:06.187 | INFO     | vcpi_prediction_contest.data:load_gene_filter:156 - Loaded gene_filter from /Users/Nico/Desktop/Ginkgo_Hack/vcpi-prediction-contest-2026/src/vcpi_prediction_contest/data_files/gene_filter.csv (12995 genes)
+[submit] wrote /Users/Nico/Desktop/Ginkgo_Hack/artifacts_v2/predictions.parquet  (13,826,680 rows = 1064 compounds x 12995 genes)
+         OK  row_count
+         OK  no_nan
+         OK  non_negative
+         OK  all_compounds
+         OK  all_genes
