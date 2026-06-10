@@ -1,0 +1,65 @@
+<svg viewBox="0 0 780 580" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
+  <title>VCPI Drug-seq Model Architecture</title>
+  <rect width="780" height="580" fill="#f8f9fa" rx="12"/>
+  <text x="390" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a2e">VCPI Gene-Query Cross-Attention Model</text>
+  <rect x="290" y="55" width="200" height="44" rx="8" fill="#4361ee" />
+  <text x="390" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Drug Compound</text>
+  <text x="390" y="89" text-anchor="middle" font-size="10" fill="#c9d3ff">SMILES string</text>
+  <line x1="390" y1="99" x2="390" y2="125" stroke="#4361ee" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="230" y="125" width="320" height="52" rx="8" fill="#3a3a5c" />
+  <text x="390" y="145" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Compound Featurizer</text>
+  <text x="390" y="162" text-anchor="middle" font-size="9.5" fill="#aab0d0">Morgan FP (2048) + MACCS (167) + PhysChem (10) → 2225 dims</text>
+  <line x1="390" y1="177" x2="390" y2="200" stroke="#888" stroke-width="1.5"/>
+  <line x1="390" y1="200" x2="185" y2="200" stroke="#888" stroke-width="1.5"/>
+  <line x1="390" y1="200" x2="595" y2="200" stroke="#888" stroke-width="1.5"/>
+  <line x1="185" y1="200" x2="185" y2="222" stroke="#888" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <line x1="595" y1="200" x2="595" y2="222" stroke="#888" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <rect x="60" y="222" width="250" height="160" rx="8" fill="#f0f4ff" stroke="#4361ee" stroke-width="1.5"/>
+  <text x="185" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#4361ee">Gene Program Pathway</text>
+  <rect x="80" y="252" width="210" height="36" rx="6" fill="#4361ee"/>
+  <text x="185" y="266" text-anchor="middle" font-size="10" fill="#fff">Linear → GELU → Dropout</text>
+  <text x="185" y="280" text-anchor="middle" font-size="9.5" fill="#c9d3ff">→ 64 program activations</text>
+  <line x1="185" y1="288" x2="185" y2="306" stroke="#4361ee" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <rect x="80" y="306" width="210" height="36" rx="6" fill="#4361ee"/>
+  <text x="185" y="320" text-anchor="middle" font-size="10" fill="#fff">Gene Loadings Embedding</text>
+  <text x="185" y="334" text-anchor="middle" font-size="9.5" fill="#c9d3ff">12995 genes × 64 programs</text>
+  <line x1="185" y1="342" x2="185" y2="360" stroke="#4361ee" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <rect x="90" y="360" width="190" height="28" rx="6" fill="#dbe4ff"/>
+  <text x="185" y="378" text-anchor="middle" font-size="10" font-weight="600" fill="#4361ee">delta_lin  (B × G)</text>
+  <rect x="470" y="222" width="250" height="160" rx="8" fill="#fff0f6" stroke="#e5307c" stroke-width="1.5"/>
+  <text x="595" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#e5307c">Cross-Attention Pathway</text>
+  <rect x="490" y="252" width="210" height="36" rx="6" fill="#e5307c"/>
+  <text x="595" y="266" text-anchor="middle" font-size="10" fill="#fff">Linear → GELU</text>
+  <text x="595" y="280" text-anchor="middle" font-size="9.5" fill="#ffd6e8">→ 16 context tokens (d=192)</text>
+  <line x1="595" y1="288" x2="595" y2="306" stroke="#e5307c" stroke-width="1.5" marker-end="url(#arr-pink)"/>
+  <rect x="490" y="306" width="210" height="36" rx="6" fill="#e5307c"/>
+  <text x="595" y="320" text-anchor="middle" font-size="10" fill="#fff">MultiheadAttention (4 heads)</text>
+  <text x="595" y="334" text-anchor="middle" font-size="9.5" fill="#ffd6e8">gene queries × compound tokens</text>
+  <line x1="595" y1="342" x2="595" y2="360" stroke="#e5307c" stroke-width="1.5" marker-end="url(#arr-pink)"/>
+  <rect x="500" y="360" width="190" height="28" rx="6" fill="#ffe0ef"/>
+  <text x="595" y="378" text-anchor="middle" font-size="10" font-weight="600" fill="#e5307c">delta_attn  (B × G)</text>
+  <line x1="185" y1="388" x2="185" y2="420" stroke="#888" stroke-width="1.5"/>
+  <line x1="595" y1="388" x2="595" y2="420" stroke="#888" stroke-width="1.5"/>
+  <line x1="185" y1="420" x2="390" y2="420" stroke="#888" stroke-width="1.5"/>
+  <line x1="595" y1="420" x2="390" y2="420" stroke="#888" stroke-width="1.5"/>
+  <line x1="390" y1="420" x2="390" y2="438" stroke="#888" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <rect x="20" y="430" width="130" height="36" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="85" y="445" text-anchor="middle" font-size="10" font-weight="600" fill="#2e7d32">DMSO Baseline</text>
+  <text x="85" y="459" text-anchor="middle" font-size="9" fill="#2e7d32">fixed per-gene mean</text>
+  <line x1="150" y1="448" x2="300" y2="458" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <rect x="300" y="438" width="180" height="44" rx="8" fill="#1a1a2e"/>
+  <text x="390" y="456" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">baseline + delta_lin + delta_attn</text>
+  <text x="390" y="472" text-anchor="middle" font-size="9.5" fill="#aab0d0">clip(min=0)</text>
+  <line x1="390" y1="482" x2="390" y2="505" stroke="#1a1a2e" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <rect x="255" y="505" width="270" height="48" rx="8" fill="#2e7d32"/>
+  <text x="390" y="524" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Predicted Expression</text>
+  <text x="390" y="541" text-anchor="middle" font-size="9.5" fill="#c8e6c9">log2(CPM+1) per (compound × gene)</text>
+  <text x="390" y="556" text-anchor="middle" font-size="9" fill="#a5d6a7">12,995 genes × N test compounds</text>
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4361ee"/></marker>
+    <marker id="arr-pink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#e5307c"/></marker>
+    <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#888"/></marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2e7d32"/></marker>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1a1a2e"/></marker>
+  </defs>
+</svg>
